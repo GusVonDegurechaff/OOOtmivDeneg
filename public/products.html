@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Товары — ООО «Творчество»</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <img src="images/logo.png" alt="Логотип" class="logo">
+    <h1>Товары для детского творчества</h1>
+    <div id="userInfo" class="user-info"></div>
+    <button id="ordersBtn" style="display:none;">Заказы</button>
+    <button id="logoutBtn" style="display:none;">Выйти</button>
+  </header>
+
+  <main>
+    
+    <div id="filtersPanel" class="filters" style="display:none;">
+    <button id="addProductBtn" style="display:none;">Добавить товар</button>
+      <input type="text" id="searchInput" placeholder="Поиск по названию, описанию, артикулу...">
+      
+      <select id="categoryFilter">
+        <option value="">Все категории</option>
+        <option value="Творчество">Творчество</option>
+        <option value="Рисование">Рисование</option>
+      </select>
+
+      <select id="sortSelect">
+        <option value="">Без сортировки</option>
+        <option value="quantity_asc">Количество ↑</option>
+        <option value="quantity_desc">Количество ↓</option>
+      </select>
+    </div>
+
+    <section id="productsList" class="products-grid"></section>
+  </main>
+
+  <script src="js/products.js"></script>
+</body>
+</html>

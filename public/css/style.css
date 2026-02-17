@@ -1,0 +1,598 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    background-color: rgb(255, 255, 255);
+    color: #333;
+}
+
+header {
+    background-color: rgb(118, 227, 131);
+    padding: 15px;
+    text-align: center;
+}
+
+.logo {
+    max-height: 80px;
+    margin-bottom: 10px;
+}
+
+h1, h2 {
+    color: rgb(73, 140, 81)
+}
+
+.login-container {
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 30px;
+    background: white;
+    border: 2px solid rgb(118, 227, 131);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+label {
+    font-weight: bold;
+    color: rgb(73, 140, 81);
+}
+
+input, button {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+}
+
+button {
+    background-color: rgb(73, 140, 81);
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: rgb(60, 120, 70);
+}
+
+#guestBtn {
+    background-color: #666;
+}
+
+#guestBtn:hover {
+    background-color: #555;
+}
+
+.error {
+    color: red;
+    text-align: center;
+    min-height: 20px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.product-card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-image {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: #f8f8f8;
+}
+
+.product-info {
+  padding: 15px;
+}
+
+.product-name {
+  font-size: 1.2em;
+  margin-bottom: 8px;
+  color: rgb(0, 0, 0);
+}
+
+.product-price {
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.old-price {
+  text-decoration: line-through;
+  color: red;
+  margin-right: 10px;
+}
+
+.discount-highlight {
+  background-color: #2E8B57 !important;
+  color: white;
+}
+
+.no-stock {
+  background-color: #add8e6 !important;
+}
+
+.user-info {
+  position: absolute;
+  top: 20px;
+  right: 100px;
+  font-weight: bold;
+  color: rgb(73, 140, 81);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 15px 20px;
+  background: rgb(118, 227, 131);
+  margin: 10px auto;
+  max-width: 1400px;
+  border-radius: 8px;
+}
+
+.filters input,
+.filters select {
+  padding: 10px 14px;
+  font-size: 16px;
+  border: 1px solid rgb(73, 140, 81);
+  border-radius: 6px;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  min-width: 220px;
+}
+
+.filters input::placeholder {
+  color: #666;
+}
+
+.product-actions {
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  border-top: 1px solid #ddd;
+}
+
+.edit-btn, .delete-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: "Comic Sans MS";
+}
+
+.edit-btn {
+  background: rgb(73, 140, 81);
+  color: white;
+}
+
+.delete-btn {
+  background: #d9534f;
+  color: white;
+}
+
+.form-container {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 30px;
+  background: white;
+  border: 2px solid rgb(118, 227, 131);
+  border-radius: 12px;
+}
+
+.form-container label {
+  display: block;
+  margin: 15px 0 5px;
+  font-weight: bold;
+  color: rgb(73, 140, 81);
+}
+
+.form-container input,
+.form-container textarea,
+.form-container select {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-family: "Comic Sans MS";
+}
+
+#submitBtn {
+  background: rgb(73, 140, 81);
+  color: white;
+  margin-top: 20px;
+}
+
+#cancelBtn {
+  background: #666;
+  color: white;
+  margin-left: 10px;
+}
+
+.readonly-field {
+  padding: 12px;
+  background-color: #f0f8ff;
+  border: 2px solid rgb(73, 140, 81);
+  border-radius: 6px;
+  font-size: 18px;
+  font-weight: bold;
+  color: black;
+  min-height: 40px;
+}
+
+/* Стили для страницы заказов */
+
+.orders-container {
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+
+/* Карточка заказа */
+.order-card {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: box-shadow 0.3s;
+}
+
+.order-card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* Заголовок заказа */
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+    margin-bottom: 15px;
+}
+
+.order-id {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.order-status {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.9em;
+}
+
+/* Статусы заказов */
+.status-new {
+    background-color: #3498db;
+    color: white;
+}
+
+.status-processing {
+    background-color: #f39c12;
+    color: white;
+}
+
+.status-ready {
+    background-color: #27ae60;
+    color: white;
+}
+
+.status-completed {
+    background-color: #95a5a6;
+    color: white;
+}
+
+.status-cancelled {
+    background-color: #e74c3c;
+    color: white;
+}
+
+/* Информация о заказе */
+.order-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    color: #7f8c8d;
+}
+
+.order-info span {
+    margin-right: 20px;
+}
+
+.order-info i {
+    margin-right: 5px;
+}
+
+/* Товары в заказе */
+.order-products {
+    background: #f9f9f9;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.order-products h4 {
+    margin: 0 0 10px 0;
+    color: #34495e;
+    font-size: 1em;
+}
+
+.products-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.products-table th {
+    text-align: left;
+    padding: 8px;
+    background: #ecf0f1;
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 0.9em;
+}
+
+.products-table td {
+    padding: 8px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.products-table tr:last-child td {
+    border-bottom: none;
+}
+
+/* Итоговая сумма */
+.order-total {
+    text-align: right;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #27ae60;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 2px solid #e0e0e0;
+}
+
+/* Действия с заказом */
+.order-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Фильтры */
+.filters {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    margin: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.filters-left, .filters-right {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.filters input[type="text"],
+.filters select {
+    padding: 10px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 0.95em;
+    min-width: 250px;
+}
+
+.filters input[type="text"]:focus,
+.filters select:focus {
+    border-color: #3498db;
+    outline: none;
+}
+
+/* Кнопки */
+.btn-primary {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95em;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+}
+
+.btn-edit {
+    background: #f39c12;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-edit:hover {
+    background: #e67e22;
+}
+
+.btn-delete {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-delete:hover {
+    background: #c0392b;
+}
+
+/* Модальное окно */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #7f8c8d;
+}
+
+.close:hover {
+    color: #2c3e50;
+}
+
+.order-details {
+    margin: 20px 0;
+}
+
+.detail-row {
+    display: flex;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.detail-label {
+    width: 200px;
+    font-weight: 600;
+    color: #34495e;
+}
+
+.detail-value {
+    flex: 1;
+    color: #2c3e50;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+}
+
+/* Состояния загрузки */
+.loading {
+    text-align: center;
+    padding: 50px;
+    color: #7f8c8d;
+    font-size: 1.2em;
+}
+
+.error {
+    text-align: center;
+    padding: 50px;
+    color: #e74c3c;
+    background: #fdf3f2;
+    border-radius: 8px;
+}
+
+.no-orders {
+    text-align: center;
+    padding: 50px;
+    color: #7f8c8d;
+    background: #f9f9f9;
+    border-radius: 8px;
+    font-size: 1.2em;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .filters {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .filters-left,
+    .filters-right {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+    
+    .filters input[type="text"],
+    .filters select {
+        width: 100%;
+        min-width: auto;
+    }
+    
+    .order-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .order-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .order-info span {
+        display: block;
+        margin-right: 0;
+    }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказ - ООО Творчество</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .form-container { max-width: 600px; margin: 20px auto; padding: 20px; background: white; border-radius: 8px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; }
+        .form-group input, .form-group select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        .product-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+        .product-row select { flex: 2; }
+        .btn { padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; }
+        .btn-save { background: #27ae60; color: white; }
+        .btn-cancel { background: #95a5a6; color: white; }
+        .btn-remove { background: #e74c3c; color: white; padding: 5px 10px; }
+        .hint { font-size: 0.85em; color: #666; margin-top: 3px; }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="images/logo.png" alt="Логотип" class="logo">
+        <h1 id="formTitle">Новый заказ</h1>
+        <div id="userInfo" class="user-info"></div>
+        <button id="logoutBtn" style="display:none;">Выйти</button>
+    </header>
+
+    <main class="form-container">
+        <form id="orderForm">
+            <div class="form-group">
+                <label>Статус заказа</label>
+                <select id="orderstatus" required>
+                    <option value="Новый">Новый</option>
+                    <option value="В обработке">В обработке</option>
+                    <option value="Готов к выдаче">Готов к выдаче</option>
+                    <option value="Выдан">Выдан</option>
+                    <option value="Отменен">Отменен</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Код ПВЗ (пункт выдачи)</label>
+                <input type="text" id="orderpickuppoint" required placeholder="Например: MOS-001, SPB-005">
+                <div class="hint">Введите код пункта выдачи заказа</div>
+            </div>
+
+            <div class="form-group">
+                <label>Дата доставки</label>
+                <input type="date" id="orderdeliverydate" required>
+                <div class="hint">Дата, когда заказ поступит в ПВЗ</div>
+            </div>
+
+            <div style="margin: 20px 0;">
+                <h3>Товары в заказе</h3>
+                <div id="productsContainer" style="margin-bottom: 10px;"></div>
+                
+                <div class="product-row">
+                    <select id="productSelect">
+                        <option value="">Выберите товар</option>
+                    </select>
+                    <button type="button" id="addProductBtn" class="btn btn-save">+ Добавить</button>
+                </div>
+                <div class="hint">Минимум один товар</div>
+            </div>
+
+            <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                <button type="button" class="btn btn-cancel" onclick="window.location.href='/orders.html'">Отмена</button>
+                <button type="submit" class="btn btn-save">Сохранить заказ</button>
+            </div>
+        </form>
+    </main>
+
+    <script src="js/order-form.js"></script>
+</body>
+</html>

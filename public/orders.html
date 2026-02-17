@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заказы - ООО Творчество</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .orders-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px,1fr)); gap: 20px; padding: 20px; }
+        .order-card { border: 1px solid #ddd; border-radius: 8px; padding: 15px; background: white; }
+        .order-header { display: flex; justify-content: space-between; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .status { padding: 4px 12px; border-radius: 20px; font-size: 0.9em; }
+        .status-new { background: #3498db; color: white; }
+        .status-processing { background: #f39c12; color: white; }
+        .status-ready { background: #27ae60; color: white; }
+        .status-completed { background: #95a5a6; color: white; }
+        .products-list { margin-top: 15px; font-size: 0.9em; color: #666; }
+        .btn { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; margin: 5px; }
+        .btn-add { background: #27ae60; color: white; }
+        .btn-edit { background: #f39c12; color: white; }
+        .btn-delete { background: #e74c3c; color: white; }
+        .btn-back { background: #3498db; color: white; margin: 20px; padding: 10px 20px; }
+        .admin-only { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="images/logo.png" alt="Логотип" class="logo">
+        <h1>Управление заказами</h1>
+        <div id="userInfo" class="user-info"></div>
+        <button id="logoutBtn" style="display:none;">Выйти</button>
+    </header>
+
+    <main>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <button class="btn btn-back" onclick="window.location.href='/products.html'">← К товарам</button>
+            <button id="addOrderBtn" class="btn btn-add admin-only">+ Новый заказ</button>
+        </div>
+        
+        <div id="filtersPanel" class="filters" style="display:flex; margin:20px;">
+            <select id="statusFilter">
+                <option value="">Все статусы</option>
+                <option value="Новый">Новый</option>
+                <option value="В обработке">В обработке</option>
+                <option value="Готов к выдаче">Готов к выдаче</option>
+                <option value="Выдан">Выдан</option>
+            </select>
+        </div>
+
+        <div id="ordersList" class="orders-grid"></div>
+    </main>
+
+    <script src="js/orders.js"></script>
+</body>
+</html>

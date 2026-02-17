@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" contest="width=device-width, initial-scale=1.0">
+    <title>Вход - ООО тмыв денег</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <img src="images/logo.png" alt="Логотип ООО тмыв денег" class="logo">
+        <h1>Магазин товаров для детского творчества</h1>
+    </header>
+
+    <main class="login-containers">
+        <form id="loginForm">
+            <h2>Вход в систему</h2>
+
+            <label for="login">Логин:</label>
+            <input type="text" id="login" required autocomplete="username">
+
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" required autocomplete="current-password">
+
+            <button type="submit">Войти</button>
+            <button type="button" id="guestBtn">Продолжить как гость</button>
+
+            <p id="errorMsg" class="error"></p>
+        </form>
+    </main>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

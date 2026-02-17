@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Добавление/Редактирование товара — ООО «Творчество»</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <img src="images/logo.png" alt="Логотип" class="logo">
+    <h1 id="formTitle">Добавление товара</h1>
+    <div id="userInfo" class="user-info"></div>
+    <button id="logoutBtn" style="display:none;">Выйти</button>
+  </header>
+
+  <main class="form-container">
+    <form id="productForm">
+      <input type="hidden" id="articul" name="articul">
+
+      <label for="articul">Артикул товара:</label>
+    <div id="articulDisplay" class="readonly-field"></div>
+    <input type="hidden" id="articul" name="articul">  <!-- скрытый input для отправки в formData -->
+      
+      <label for="name">Наименование товара:</label>
+      <input type="text" id="name" required>
+
+      <label for="description">Описание:</label>
+      <textarea id="description" required rows="5"></textarea>
+
+      <label for="category">Категория:</label>
+      <select id="category" required>
+        <option value="Творчество">Творчество</option>
+        <option value="Рисование">Рисование</option>
+      </select>
+
+      <label for="manufacturer">Производитель:</label>
+      <input type="text" id="manufacturer" required>
+
+      <label for="cost">Стоимость (₽):</label>
+      <input type="number" id="cost" step="0.01" min="0" required>
+
+      <label for="discount">Скидка (%):</label>
+      <input type="number" id="discount" min="0" max="100" value="0" required>
+
+      <label for="quantity">Количество на складе:</label>
+      <input type="number" id="quantity" min="0" required>
+
+      <label for="status">Статус:</label>
+      <input type="text" id="status" required value="В наличии">
+
+      <label for="photo">Фото товара:</label>
+      <input type="file" id="photo" accept="image/*">
+
+      <img id="preview" src="images/picture.png" alt="Предпросмотр" style="max-width:200px; margin-top:10px; display:none;">
+
+      <button type="submit" id="submitBtn">Сохранить</button>
+      <button type="button" id="cancelBtn">Отмена</button>
+    </form>
+  </main>
+
+  <script src="js/product-form.js"></script>
+</body>
+</html>
